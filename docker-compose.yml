@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  anekdot-portal:
+    image: anekdot-portal
+    container_name: anekdot-portal
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    env_file: .env
+    networks:
+      - mynet
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+networks:
+  mynet:
+    driver: bridge
